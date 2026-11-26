@@ -12,7 +12,7 @@ import SpeakerModal from "@/components/SpeakerModal";
 import HeroIndexBanner from "@/components/HeroIndexBanner";
 import { Speaker } from "@/data/speakers";
 
-type PromoCategoryKey = "academicos" | "pos" | "patricia_ferrari" | "uniodonto" | "dentistas";
+type PromoCategoryKey = "academicos" | "pos" | "patricia_ferrari" | "uniodonto" | "sbendo" | "dentistas";
 
 interface CategoryInfo {
   id: PromoCategoryKey;
@@ -70,6 +70,17 @@ const promoCategories: Record<PromoCategoryKey, CategoryInfo> = {
     requirement: "Necessário comprovação de cooperado ou credenciado Uniodonto.",
     url: "https://pay.kiwify.com.br/pZjGeTV?afid=oSUqXXjK",
     audience: "cooperados e credenciados Uniodonto"
+  },
+  sbendo: {
+    id: "sbendo",
+    label: "Associados SBENDO",
+    badge: "SBENDO",
+    price: "500,00",
+    installments: "Em até 10x no cartão",
+    description: "Destinado exclusivamente para cirurgiões-dentistas associados à SBENDO.",
+    requirement: "Necessário comprovação de associação ativa à SBENDO no credenciamento.",
+    url: "https://pay.kiwify.com.br/7aoyXNy?afid=oSUqXXjK",
+    audience: "associados da SBENDO"
   },
   dentistas: {
     id: "dentistas",
@@ -549,7 +560,7 @@ export default function Home() {
             </div>
             <h2 className="text-3xl md:text-5xl font-black text-white mb-4">Garanta sua Vaga</h2>
             <p className="text-amber-400 font-bold text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-              2º Lote válido até 31/12/2026 (em até 10x no cartão)
+              2º Lote válido até 15/01/2027 (em até 10x no cartão)
             </p>
           </motion.div>
 
@@ -595,7 +606,7 @@ export default function Home() {
                     Lote Ativo
                   </span>
                   <span className="text-[11px] font-bold text-brand-300/90">
-                    Válido até 31/12/2026
+                    Válido até 15/01/2027
                   </span>
                 </div>
 
@@ -622,11 +633,11 @@ export default function Home() {
                       <option value="" disabled className="text-neutral-500 bg-neutral-900">
                         Selecione sua categoria...
                       </option>
-                      <option value="academicos" className="text-white bg-neutral-900">Acadêmicos (Graduação) — R$ 300,00</option>
-                      <option value="pos" className="text-white bg-neutral-900">Pós-Graduação — R$ 400,00</option>
-                      <option value="patricia_ferrari" className="text-white bg-neutral-900">Grupo de estudos Patrícia Ferrari — R$ 400,00</option>
-                      <option value="uniodonto" className="text-white bg-neutral-900">Uniodonto — R$ 400,00</option>
-                      <option value="dentistas" className="text-white bg-neutral-900">Cirurgiões-dentistas — R$ 600,00</option>
+                      {Object.values(promoCategories).map((cat) => (
+                        <option key={cat.id} value={cat.id} className="text-white bg-neutral-900">
+                          {cat.label} — R$ {cat.price}
+                        </option>
+                      ))}
                     </select>
                     <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-brand-400 text-xs font-bold">
                       ▼
@@ -635,14 +646,13 @@ export default function Home() {
 
                   {/* Tabs / Pills para seleção rápida */}
                   <div className="flex flex-wrap gap-1.5 pt-2">
-                    {(["academicos", "pos", "patricia_ferrari", "uniodonto", "dentistas"] as PromoCategoryKey[]).map((key) => {
-                      const isSelected = selectedPromoCategory === key;
-                      const cat = promoCategories[key];
+                    {Object.values(promoCategories).map((cat) => {
+                      const isSelected = selectedPromoCategory === cat.id;
                       return (
                         <button
-                          key={key}
+                          key={cat.id}
                           type="button"
-                          onClick={() => setSelectedPromoCategory(key)}
+                          onClick={() => setSelectedPromoCategory(cat.id)}
                           className={`flex-1 min-w-[70px] py-2 px-2 rounded-lg text-[11px] font-bold transition-all truncate text-center cursor-pointer ${
                             isSelected
                               ? "bg-brand-600 text-white shadow-sm border border-brand-400/50 scale-[1.02]"

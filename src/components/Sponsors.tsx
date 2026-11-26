@@ -28,7 +28,9 @@ const sponsorsData: {
     { name: "Gnatus", logo: "/images/patrocinadores/ouro/gnatus.png" },
     { name: "Univy", logo: "/images/patrocinadores/ouro/univy.png" },
   ],
-  prata: [],
+  prata: [
+    { name: "Idoc Radiologia Odontológica", logo: "/images/patrocinadores/prata/idoc.jpg" },
+  ],
   apoiadores: [
     { name: "Equipe Rodrigo Faria", logo: "/images/patrocinadores/apoiadores/equipe-rodrigo-faria-logo.png" },
     { name: "IQO", logo: "/images/patrocinadores/apoiadores/iqo.png" },
