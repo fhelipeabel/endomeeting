@@ -28,7 +28,9 @@ const sponsorsData: {
     { name: "Gnatus", logo: "/images/patrocinadores/ouro/gnatus.png" },
     { name: "Univy", logo: "/images/patrocinadores/ouro/univy.png" },
   ],
-  prata: [],
+  prata: [
+    { name: "Lívia Isaac Endodontista", logo: "/images/patrocinadores/prata/livia-isaac.png" },
+  ],
   apoiadores: [
     { name: "Equipe Rodrigo Faria", logo: "/images/patrocinadores/apoiadores/equipe-rodrigo-faria-logo.png" },
     { name: "IQO", logo: "/images/patrocinadores/apoiadores/iqo.png" },
