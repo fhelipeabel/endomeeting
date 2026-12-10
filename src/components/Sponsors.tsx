@@ -29,7 +29,11 @@ const sponsorsData: {
     { name: "Univy", logo: "/images/patrocinadores/ouro/univy.png" },
   ],
   prata: [
+<<<<<<< HEAD
     { name: "Lívia Isaac Endodontista", logo: "/images/patrocinadores/prata/livia-isaac.png" },
+=======
+    { name: "Idoc Radiologia Odontológica", logo: "/images/patrocinadores/prata/idoc.jpg" },
+>>>>>>> b9fb09f587ebfdfa14a32f51c46396d46544629a
   ],
   apoiadores: [
     { name: "Equipe Rodrigo Faria", logo: "/images/patrocinadores/apoiadores/equipe-rodrigo-faria-logo.png" },
